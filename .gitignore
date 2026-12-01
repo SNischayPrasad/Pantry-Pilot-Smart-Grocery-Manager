@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+out/
+.env
+.env.local
+*.log
+infra/.pgdata/
+__pycache__/
+.venv/
+coverage/
+test-results/
+playwright-report/
+.playwright-mcp/
+next-env.d.ts
+*.tsbuildinfo

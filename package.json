@@ -1,0 +1,19 @@
+{
+  "name": "pantry-pilot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smart pantry & grocery manager — inventory lots, expiry tracking, restock predictions, recipe-driven lists, receipt OCR & barcode scan, shared household sync. Next.js PWA + NestJS + Prisma/Postgres + BullMQ + FastAPI.",
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "db:dev": "node infra/dev-db.mjs",
+    "db:push": "npm run db:push -w apps/api",
+    "db:seed": "npm run seed -w apps/api",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "test": "npm test -w apps/api"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.6.0-beta.15"
+  }
+}
