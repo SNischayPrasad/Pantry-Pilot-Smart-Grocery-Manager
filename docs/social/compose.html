@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Pantry Pilot social images</title>
+<!--
+  Composition page for Instagram / LinkedIn images.
+  Open compose.html#ig-1 … #ig-6, #li-1, #li-2 and screenshot the #canvas element.
+  Sizes: ig-* 1080×1350 (4:5 portrait) · li-1 1200×627 · li-2 1920×1080.
+-->
+<style>
+  @font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-wght-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: 'Jakarta'; src: url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; }
+  :root {
+    --paper: #FBF7F0; --cream: #F3ECDF; --ink: #1D2621; --soft: #4A564F; --mute: #7D877F;
+    --leaf: #1B4D30; --leaf-d: #143A24; --leaf-l: #D6E8DA; --turmeric: #E1A12F; --turmeric-l: #EDB54E; --tomato: #D9472B; --line: #E6DDCC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #888; font-family: 'Jakarta', system-ui, sans-serif; color: var(--ink); }
+  .canvas { position: relative; overflow: hidden; background: var(--paper); }
+  .canvas.dark { background: var(--leaf-d); color: white; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+  .display { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.02; }
+  .display em { font-style: italic; color: var(--turmeric); }
+  .eyebrow { font-size: 22px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--leaf); }
+  .dark .eyebrow { color: var(--turmeric-l); }
+  .logo { display: flex; align-items: center; gap: 14px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 34px; }
+  .logo .mark { width: 54px; height: 54px; border-radius: 16px; background: var(--leaf); display: grid; place-items: center; box-shadow: 0 14px 40px -16px rgba(20,58,36,.5); }
+  .dark .logo .mark { background: var(--turmeric); }
+  .logo b { color: #2F7A4D; font-weight: 600; } .dark .logo b { color: var(--turmeric-l); }
+  .phone { position: absolute; border-radius: 58px; background: #101512; padding: 13px; box-shadow: 0 50px 90px -30px rgba(20,40,28,.55), 0 0 0 2px #2a312c inset; }
+  .phone img { display: block; width: 100%; border-radius: 46px; border-top: var(--sb, 44px) solid #FBF7F0; background: #FBF7F0; }
+  .phone::before { content: ''; position: absolute; top: calc(13px + var(--sb, 44px) / 2 - var(--nh, 28px) / 2); left: 50%; transform: translateX(-50%); width: var(--nw, 110px); height: var(--nh, 28px); border-radius: 20px; background: #101512; z-index: 2; }
+  .browser { position: absolute; border-radius: 22px; overflow: hidden; background: white; box-shadow: 0 50px 100px -30px rgba(20,40,28,.45), 0 0 0 1px rgba(0,0,0,.06); }
+  .browser .bar { height: 44px; background: #EFE8DB; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+  .browser .bar i { width: 13px; height: 13px; border-radius: 50%; background: #D9472B; } .browser .bar i:nth-child(2) { background: #E1A12F; } .browser .bar i:nth-child(3) { background: #2F7A4D; }
+  .browser .bar span { margin-left: 18px; background: white; border-radius: 9px; padding: 5px 16px; font-size: 14px; color: var(--mute); }
+  .browser img { display: block; width: 100%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: white; border: 2px solid var(--line); font-weight: 650; font-size: 22px; color: var(--soft); }
+  .dark .chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #E8F1EA; }
+  .chip .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .num { position: absolute; font-family: 'Fraunces', serif; font-weight: 700; color: var(--turmeric); }
+  .card { background: white; border: 2px solid var(--line); border-radius: 28px; padding: 26px 30px; box-shadow: 0 24px 50px -30px rgba(29,38,33,.35); }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: var(--mute); font-weight: 600; }
+  .dark .foot { color: rgba(232,241,234,.65); }
+  .pager { display: flex; gap: 8px; } .pager i { width: 34px; height: 6px; border-radius: 4px; background: var(--line); } .pager i.on { background: var(--leaf); }
+  .dark .pager i { background: rgba(255,255,255,.18); } .dark .pager i.on { background: var(--turmeric); }
+  .crop { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: 0 40px 80px -30px rgba(20,40,28,.45), 0 0 0 2px var(--line); background: white; }
+  .crop img { position: absolute; display: block; }
+  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stack div { background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.12); border-radius: 22px; padding: 22px 24px; }
+  .stack b { display: block; font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: white; }
+  .stack span { font-size: 20px; color: rgba(232,241,234,.7); }
+  [data-v] { display: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></g></symbol></svg>
+
+<!-- ───────────── IG 1 · hero ───────────── -->
+<div class="canvas" data-v="ig-1" style="width:1080px;height:1350px">
+  <div class="glow" style="width:700px;height:700px;right:-260px;top:-240px;background:rgba(225,161,47,.28)"></div>
+  <div class="glow" style="width:640px;height:640px;left:-280px;bottom:-200px;background:rgba(47,122,77,.22)"></div>
+  <div style="position:absolute;left:80px;top:80px" class="logo"><span class="mark" style="color:var(--turmeric-l)"><svg width="30" height="30"><use href="#leaf"/></svg></span><span>Pantry<b>Pilot</b></span></div>
+  <div style="position:absolute;left:80px;top:200px;width:920px">
+    <div class="eyebrow">Full-stack PWA · New project</div>
+    <h1 class="display" style="font-size:96px;margin-top:22px">Know what’s in your kitchen <em>before</em> it goes off.</h1>
+    <p style="font-size:30px;line-height:1.45;color:var(--soft);margin-top:28px;width:860px">Expiry tracking, restock predictions, receipt &amp; barcode scan and one live grocery list for the whole family.</p>
+  </div>
+  <div class="phone" style="width:400px;left:120px;top:770px;transform:rotate(-7deg)"><img src="../screenshots/mobile-dashboard.png"></div>
+  <div class="phone" style="width:400px;left:560px;top:700px;transform:rotate(5deg)"><img src="../screenshots/mobile-list.png"></div>
+</div>
+
+<!-- ───────────── IG 2 · expiry ───────────── -->
+<div class="canvas" data-v="ig-2" style="width:1080px;height:1350px">
+  <div class="glow" style="width:620px;height:620px;right:-200px;top:300px;background:rgba(217,71,43,.16)"></div>
+  <div style="position:absolute;left:80px;top:90px;width:520px">
+    <div class="eyebrow">01 · Expiry heat-map</div>
+    <h2 class="display" style="font-size:80px;margin-top:22px">No more forgotten <em>paneer.</em></h2>
+    <p style="font-size:28px;line-height:1.5;color:var(--soft);margin-top:28px">Every pack is tracked as its own lot with its own expiry date. The pantry lights up red, amber and green, so you can see what to cook first.</p>
+    <div style="margin-top:44px;display:grid;gap:16px">
+      <div class="chip" style="width:max-content"><span class="dot" style="background:var(--tomato)"></span>Expired</div>
+      <div class="chip" style="width:max-content"><span class="dot" style="background:var(--turmeric)"></span>Use within 3 days</div>
+      <div class="chip" style="width:max-content"><span class="dot" style="background:#2F7A4D"></span>Fresh</div>
+    </div>
+  </div>
+  <div class="phone" style="width:410px;right:70px;top:150px;transform:rotate(3deg)"><img src="../screenshots/mobile-pantry-heat.png"></div>
+  <div class="foot"><div class="logo" style="font-size:26px"><span class="mark" style="width:42px;height:42px;border-radius:12px;color:var(--turmeric-l)"><svg width="24" height="24"><use href="#leaf"/></svg></span><span>Pantry<b>Pilot</b></span></div><div class="pager"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+
+<!-- ───────────── IG 3 · smart list ───────────── -->
+<div class="canvas" data-v="ig-3" style="width:1080px;height:1350px">
+  <div class="glow" style="width:700px;height:700px;left:-260px;top:-200px;background:rgba(225,161,47,.22)"></div>
+  <div style="position:absolute;left:80px;top:90px;width:920px">
+    <div class="eyebrow">02 · Smart grocery list</div>
+    <h2 class="display" style="font-size:84px;margin-top:22px">A grocery list that <em>writes itself.</em></h2>
+    <p style="font-size:28px;line-height:1.5;color:var(--soft);margin-top:24px;width:880px">Learns how fast you use each item, predicts when it runs out, and syncs live across the family. Works offline in the store.</p>
+  </div>
+  <div class="crop" style="left:80px;top:560px;width:920px;height:600px">
+    <img src="../screenshots/desktop-list.png" style="width:1200px;left:-232px;top:-88px">
+  </div>
+  <div class="chips" style="position:absolute;left:80px;top:1190px">
+    <span class="chip"><span class="dot" style="background:var(--tomato)"></span>Low stock</span>
+    <span class="chip"><span class="dot" style="background:#2F7A4D"></span>Predicted run-out</span>
+    <span class="chip"><span class="dot" style="background:var(--turmeric)"></span>From recipes</span>
+  </div>
+</div>
+
+<!-- ───────────── IG 4 · scan ───────────── -->
+<div class="canvas dark" data-v="ig-4" style="width:1080px;height:1350px">
+  <div class="glow" style="width:700px;height:700px;right:-250px;top:-250px;background:rgba(225,161,47,.25)"></div>
+  <div class="glow" style="width:600px;height:600px;left:-250px;bottom:-250px;background:rgba(47,122,77,.5)"></div>
+  <div style="position:absolute;left:80px;top:90px;width:520px">
+    <div class="eyebrow">03 · Capture</div>
+    <h2 class="display" style="font-size:82px;margin-top:22px">Scan the bill. <em>Stock</em> the pantry.</h2>
+    <p style="font-size:28px;line-height:1.5;color:rgba(232,241,234,.78);margin-top:28px">Upload a receipt and the OCR service pulls out the item, quantity, unit and price. Review the lines, then import them in one tap. Barcodes fill in product details automatically.</p>
+    <div style="margin-top:40px;display:grid;gap:14px">
+      <div class="chip" style="width:max-content">🧾 Receipt OCR (FastAPI)</div>
+      <div class="chip" style="width:max-content">📷 EAN / UPC barcode scan</div>
+      <div class="chip" style="width:max-content">₹ Price history auto-logged</div>
+    </div>
+  </div>
+  <div class="phone" style="width:410px;right:70px;top:170px;transform:rotate(-3deg)"><img src="../screenshots/mobile-scan.png"></div>
+  <div class="foot"><div class="logo" style="font-size:26px"><span class="mark" style="width:42px;height:42px;border-radius:12px;color:var(--leaf)"><svg width="24" height="24"><use href="#leaf"/></svg></span><span>Pantry<b>Pilot</b></span></div><div class="pager"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+</div>
+
+<!-- ───────────── IG 5 · recipes + prices ───────────── -->
+<div class="canvas" data-v="ig-5" style="width:1080px;height:1350px">
+  <div class="glow" style="width:620px;height:620px;right:-220px;bottom:-160px;background:rgba(47,122,77,.18)"></div>
+  <div style="position:absolute;left:80px;top:90px;width:920px">
+    <div class="eyebrow">04 · Recipes &amp; prices</div>
+    <h2 class="display" style="font-size:84px;margin-top:22px">Cook what you have. <em>Buy</em> what you need.</h2>
+  </div>
+  <div class="crop" style="left:80px;top:400px;width:920px;height:362px">
+    <img src="../screenshots/desktop-recipes.png" style="width:1300px;left:-262px;top:-100px">
+  </div>
+  <div class="crop" style="left:80px;top:800px;width:920px;height:390px">
+    <img src="../screenshots/desktop-prices.png" style="width:1300px;left:-262px;top:-160px">
+  </div>
+  <div class="foot" style="bottom:52px"><span>Readiness score · adds only what’s missing · price trends</span><div class="pager"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
+</div>
+
+<!-- ───────────── IG 6 · tech stack ───────────── -->
+<div class="canvas dark" data-v="ig-6" style="width:1080px;height:1350px">
+  <div class="glow" style="width:760px;height:760px;right:-300px;top:-300px;background:rgba(225,161,47,.22)"></div>
+  <div style="position:absolute;left:80px;top:90px;width:920px">
+    <div class="eyebrow">05 · Under the hood</div>
+    <h2 class="display" style="font-size:84px;margin-top:22px">Built like a <em>real</em> product.</h2>
+    <p style="font-size:28px;line-height:1.5;color:rgba(232,241,234,.78);margin-top:24px">A modular monorepo with capture → inventory → list → jobs → UI as separate layers.</p>
+  </div>
+  <div class="stack" style="position:absolute;left:80px;right:80px;top:560px">
+    <div><b>Next.js 15 PWA</b><span>React 19 · Tailwind · Service Worker · IndexedDB offline queue</span></div>
+    <div><b>NestJS 11 API</b><span>JWT · bcrypt · zod · per-household row checks · rate limits</span></div>
+    <div><b>Prisma + Postgres</b><span>Lots with per-pack expiry · usage events · price history</span></div>
+    <div><b>BullMQ + Redis</b><span>7 AM expiry &amp; restock digest, with an in-process fallback</span></div>
+    <div><b>FastAPI ingest</b><span>Receipt OCR (Tesseract) · barcode lookup</span></div>
+    <div><b>Tested &amp; containerised</b><span>Jest + pytest · Docker Compose for the full stack</span></div>
+  </div>
+  <div class="foot"><span style="color:var(--turmeric-l)">Source code on GitHub · link in bio</span><div class="pager"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div></div>
+</div>
+
+<!-- ───────────── LinkedIn 1 · 1200×627 ───────────── -->
+<div class="canvas" data-v="li-1" style="width:1200px;height:627px">
+  <div class="glow" style="width:600px;height:600px;right:-120px;top:-260px;background:rgba(225,161,47,.28)"></div>
+  <div class="glow" style="width:520px;height:520px;left:-220px;bottom:-260px;background:rgba(47,122,77,.22)"></div>
+  <div style="position:absolute;left:60px;top:56px" class="logo"><span class="mark" style="color:var(--turmeric-l)"><svg width="30" height="30"><use href="#leaf"/></svg></span><span>Pantry<b>Pilot</b></span></div>
+  <div style="position:absolute;left:60px;top:160px;width:460px">
+    <h1 class="display" style="font-size:58px">Smart pantry &amp; <em>grocery</em> manager</h1>
+    <p style="font-size:19px;line-height:1.5;color:var(--soft);margin-top:18px;width:440px">Expiry heat-map · restock predictions · receipt OCR &amp; barcode scan · shared offline list</p>
+    <div class="chips" style="margin-top:26px;gap:8px">
+      <span class="chip" style="font-size:15px;padding:7px 14px">Next.js PWA</span><span class="chip" style="font-size:15px;padding:7px 14px">NestJS</span><span class="chip" style="font-size:15px;padding:7px 14px">Prisma · Postgres</span><span class="chip" style="font-size:15px;padding:7px 14px">BullMQ</span><span class="chip" style="font-size:15px;padding:7px 14px">FastAPI</span>
+    </div>
+  </div>
+  <div class="browser" style="width:700px;left:560px;top:96px"><div class="bar"><i></i><i></i><i></i><span>localhost:3000</span></div><img src="../screenshots/desktop-dashboard.png"></div>
+  <div class="phone" style="width:170px;left:990px;top:235px;padding:8px;border-radius:32px;--sb:22px;--nw:56px;--nh:14px"><img src="../screenshots/mobile-list.png" style="border-radius:25px"></div>
+</div>
+
+<!-- ───────────── LinkedIn 2 · 1920×1080 ───────────── -->
+<div class="canvas" data-v="li-2" style="width:1920px;height:1080px">
+  <div class="glow" style="width:900px;height:900px;right:-300px;top:-400px;background:rgba(225,161,47,.26)"></div>
+  <div class="glow" style="width:800px;height:800px;left:-360px;bottom:-400px;background:rgba(47,122,77,.22)"></div>
+  <div style="position:absolute;left:100px;top:90px" class="logo"><span class="mark" style="color:var(--turmeric-l)"><svg width="30" height="30"><use href="#leaf"/></svg></span><span>Pantry<b>Pilot</b></span></div>
+  <div style="position:absolute;left:100px;top:220px;width:640px">
+    <div class="eyebrow" style="font-size:20px">Full-stack project</div>
+    <h1 class="display" style="font-size:86px;margin-top:20px">Know what’s in your kitchen <em>before</em> it goes off.</h1>
+    <p style="font-size:26px;line-height:1.5;color:var(--soft);margin-top:28px">Tracks every pack and its expiry, predicts restocks from your actual usage, builds grocery lists from recipes, and keeps one live list for the family, even offline.</p>
+    <div class="chips" style="margin-top:36px">
+      <span class="chip" style="font-size:19px">Next.js 15 PWA</span><span class="chip" style="font-size:19px">NestJS 11</span><span class="chip" style="font-size:19px">Prisma · PostgreSQL</span><span class="chip" style="font-size:19px">BullMQ · Redis</span><span class="chip" style="font-size:19px">FastAPI OCR</span><span class="chip" style="font-size:19px">Docker</span>
+    </div>
+  </div>
+  <div class="browser" style="width:1060px;left:820px;top:170px"><div class="bar"><i></i><i></i><i></i><span>localhost:3000</span></div><img src="../screenshots/desktop-dashboard.png"></div>
+  <div class="phone" style="width:270px;left:760px;top:520px;padding:10px;border-radius:44px;--sb:30px;--nw:74px;--nh:19px"><img src="../screenshots/mobile-pantry-heat.png" style="border-radius:35px"></div>
+</div>
+
+<script>
+  const show = () => {
+    const v = location.hash.slice(1) || 'ig-1';
+    document.querySelectorAll('[data-v]').forEach((el) => { el.style.display = el.dataset.v === v ? 'block' : 'none'; el.id = el.dataset.v === v ? 'canvas' : ''; });
+  };
+  addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

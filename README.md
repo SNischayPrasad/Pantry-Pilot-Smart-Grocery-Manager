@@ -242,6 +242,11 @@ cd apps/ingest && .venv/Scripts/python -m pytest # ingest: 5 tests
 | ![](docs/screenshots/desktop-recipes.png) | ![](docs/screenshots/desktop-scan-receipt.png) |
 | ![](docs/screenshots/desktop-prices.png) | ![](docs/screenshots/desktop-login.png) |
 
+## Social media kit
+Ready-made Instagram carousel (1080×1350) and LinkedIn images (1920×1080, 1200×627) are in [`docs/social`](docs/social), with suggested captions in [`docs/social/CAPTIONS.md`](docs/social/CAPTIONS.md). Regenerate the app screenshots with [`infra/capture-screenshots.js`](infra/capture-screenshots.js).
+
+<p align="center"><img src="docs/social/linkedin-post-1920x1080.png" width="80%" /></p>
+
 ## Roadmap
 - Pending invites for emails that haven't signed up yet
 - WebSocket/SSE sync to replace polling

@@ -5,8 +5,10 @@
  * - GET /api/*       → network-first, fall back to last cached response (offline list/pantry)
  * Mutations made offline are queued in IndexedDB by the page (lib/offline.ts), not here.
  */
-const VERSION = 'pp-v1';
-const SHELL = ['/', '/list', '/pantry', '/recipes', '/scan', '/login', '/manifest.webmanifest', '/icon.svg'];
+const VERSION = 'pp-v2';
+// Only static assets are precached; pages are cached as they are visited (network-first),
+// so a new deploy never serves HTML from an older build.
+const SHELL = ['/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
